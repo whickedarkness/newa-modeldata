@@ -36,6 +36,10 @@ jobs:
             script: src/icon.ts
             project: newa-icon
             site: https://newa-icon.pages.dev/
+          - model: gem
+            script: src/gem.py
+            project: newa-gem
+            site: https://newa-gem.pages.dev/
     name: ${{ matrix.model }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
@@ -59,9 +63,18 @@ jobs:
           rm -f "$RUNNER_TEMP/k"
           cd job && npm install --no-audit --no-fund --silent
 
-      - name: Build probability + percentile maps
+      # GEM: Python + ecCodes (its 24-bit JPEG 2000 fields need a full decoder)
+      - name: Python for GEM
+        if: matrix.model == 'gem'
+        run: pip install --quiet eccodes numpy
+
+      - name: Build the maps
         working-directory: job
-        run: node --max-old-space-size=8192 node_modules/tsx/dist/cli.mjs ${{ matrix.script }} --out ../out --site ${{ matrix.site }} ${{ inputs.force && '--force' || '' }}
+        run: |
+          case '${{ matrix.script }}' in
+            *.py) python3 ${{ matrix.script }} --out ../out --site ${{ matrix.site }} ${{ inputs.force && '--force' || '' }} ;;
+            *) node --max-old-space-size=8192 node_modules/tsx/dist/cli.mjs ${{ matrix.script }} --out ../out --site ${{ matrix.site }} ${{ inputs.force && '--force' || '' }} ;;
+          esac
 
       - name: Publish to Cloudflare Pages
         if: hashFiles('out/.skip') == ''
