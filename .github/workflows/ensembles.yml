@@ -40,6 +40,15 @@ jobs:
             script: src/gem.py
             project: newa-gem
             site: https://newa-gem.pages.dev/
+          # precipitation type for the AI models (they don't publish one): worked out from their profiles
+          - model: aifspt
+            script: src/ai-ptype.ts --model aifs
+            project: newa-pt-aifs
+            site: https://newa-pt-aifs.pages.dev/
+          - model: aigfspt
+            script: src/ai-ptype.ts --model aigfs
+            project: newa-pt-aigfs
+            site: https://newa-pt-aigfs.pages.dev/
     name: ${{ matrix.model }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
