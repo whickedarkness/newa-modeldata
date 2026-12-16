@@ -49,6 +49,10 @@ jobs:
             script: src/ai-ptype.ts --model aigfs
             project: newa-pt-aigfs
             site: https://newa-pt-aigfs.pages.dev/
+          - model: roads
+            script: src/roads.ts
+            project: newa-roads
+            site: https://newa-roads.pages.dev/
     name: ${{ matrix.model }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
