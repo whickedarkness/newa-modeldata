@@ -53,6 +53,11 @@ jobs:
             script: src/roads.ts
             project: newa-roads
             site: https://newa-roads.pages.dev/
+          # Storm Signal Calendar: storm days for the next 5 weeks from the 35-day GEFS
+          - model: storms
+            script: src/storms-job.ts
+            project: newa-storms
+            site: https://newa-storms.pages.dev/
     name: ${{ matrix.model }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
