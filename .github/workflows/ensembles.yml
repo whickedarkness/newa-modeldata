@@ -58,6 +58,11 @@ jobs:
             script: src/storms-job.ts
             project: newa-storms
             site: https://newa-storms.pages.dev/
+          # contractor maps (7 pages): GFS 300 h snow, RRFS storm tracker, NWS/WPC maps; private test lock for now
+          - model: contractor
+            script: src/contractor/job.ts
+            project: newa-contractor
+            site: https://newa-contractor.pages.dev/
     name: ${{ matrix.model }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
